@@ -1,0 +1,58 @@
+# =============================================================================
+# إعدادات الجسر السحابي — منظومة حجرية برس (Hujariya Press Cloud Bridge)
+# المؤسسة الأم: RAWI-YE.COM الإعلامية الرقمية
+# =============================================================================
+
+name = "hujariya-bridge"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+# -----------------------------------------------------------------------------
+# 1. ربط مخزن الوسائط القائم (Cloudflare R2)
+# استبدل REPLACE-WITH-YOUR-R2-BUCKET-NAME بالاسم الفعلي لمخزن R2 القائم لديك
+# في لوحة Cloudflare > R2 Object Storage (اسم المخزن بالإنجليزية كما يظهر هناك)
+# -----------------------------------------------------------------------------
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "REPLACE-WITH-YOUR-R2-BUCKET-NAME"
+
+# -----------------------------------------------------------------------------
+# 2. المتغيرات العامة غير الحساسة (Environment Variables)
+# -----------------------------------------------------------------------------
+[vars]
+# معرّف مشروع Firebase المعتمد
+FIREBASE_PROJECT_ID = "rawi-01"
+
+# البريد الجذري للمؤسس (المطور الأعلى)
+ROOT_ADMIN_EMAIL = "rawialshamal@gmail.com"
+
+# الرابط العام لمخزن R2 (استبدله برابط r2.dev أو النطاق المخصص بدون شرطة في النهاية)
+R2_PUBLIC_URL = "https://pub-REPLACE-ME.r2.dev"
+
+# النطاقات التأسيسية المسموحة مبدئياً قبل المزامنة الديناميكية من Firestore
+# أضف هنا رابط الاستوديو الفعلي فور إنشائه على Cloudflare (مفصولة بفاصلة بدون مسافات)
+BOOTSTRAP_ORIGINS = "https://hujariyapress.rawi-ye.com,https://studio.rawi-ye.com,https://hujariyapress-studio.a1hmedrashad.workers.dev"
+
+# مدة الاحتفاظ بذاكرة نطاقات CORS قبل إعادة قراءتها تلقائياً من Firestore (بالثواني)
+CORS_CACHE_TTL_SECONDS = "300"
+
+# الحد الأقصى لحجم الملف المرفوع عبر الجسر (15 ميجابايت = 15728640 بايت)
+MAX_UPLOAD_BYTES = "15728640"
+
+# بريد تعريف Web Push (VAPID Subject)
+VAPID_SUBJECT = "mailto:contact@rawi-ye.com"
+
+# المفتاح العام الجديد لإشعارات Web Push (يُحدّث بعد توليد زوج المفاتيح الجديد)
+VAPID_PUBLIC_KEY = "REPLACE-WITH-NEW-VAPID-PUBLIC-KEY"
+
+# -----------------------------------------------------------------------------
+# 3. الأسرار المشفّرة المطلوبة (Secrets) — تُضاف من لوحة Cloudflare فقط
+#    تحذير أمني: لا تضع قيم هذه الأسرار داخل هذا الملف أو داخل GitHub أبداً
+# -----------------------------------------------------------------------------
+# - VAPID_PRIVATE_KEY
+#     المفتاح الخاص الجديد المطابق لـ VAPID_PUBLIC_KEY (صيغة Base64URL الخام).
+# - FIREBASE_SERVICE_ACCOUNT_JSON
+#     محتوى ملف JSON الكامل لحساب خدمة مشروع rawi-01 من Firebase Console.
+
+# === END OF hujariya-bridge/wrangler.toml ===
