@@ -41,7 +41,7 @@ MAX_UPLOAD_BYTES = "15728640"
 VAPID_SUBJECT = "mailto:contact@rawi-ye.com"
 
 # المفتاح العام لإشعارات Web Push (يُحدّث تلقائياً بعد توليد زوج المفاتيح الجديد)
-VAPID_PUBLIC_KEY = "REPLACE-WITH-NEW-VAPID-PUBLIC-KEY"
+BDsI7SIudBH6FSHDhpcBTGLLItid9uBH09Iml4zjM4NG34glKyUJpNmek_CIcotqWOj8xVd3Rftsv5KDcrYlMHY
 
 # -----------------------------------------------------------------------------
 # 3. الأسرار المشفّرة المطلوبة (Secrets) — تُضاف من لوحة Cloudflare فقط
