@@ -29,7 +29,7 @@ ROOT_ADMIN_EMAIL = "rawialshamal@gmail.com"
 R2_PUBLIC_URL = "https://pub-2dcfd502148d4e73970c604e181b194e.r2.dev"
 
 # النطاقات التأسيسية المسموحة مبدئياً قبل المزامنة الديناميكية من Firestore
-BOOTSTRAP_ORIGINS = "https://hujariyapress.rawi-ye.com,https://studio.rawi-ye.com,https://hujariyapress-studio.a1hmedrashad.workers.dev"
+BOOTSTRAP_ORIGINS = "https://hujariyapress.rawi-ye.com,https://www.hujariyapress.rawi-ye.com,https://sistem-hujariyapress.rawi-ye.com,https://studio.rawi-ye.com,https://hujariyapress-studio.a1hmedrashad.workers.dev"
 
 # مدة الاحتفاظ بذاكرة نطاقات CORS قبل إعادة قراءتها تلقائياً من Firestore (بالثواني)
 CORS_CACHE_TTL_SECONDS = "300"
