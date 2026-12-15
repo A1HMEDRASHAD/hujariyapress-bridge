@@ -7,6 +7,7 @@ name = "hujariya-bridge"
 main = "src/index.js"
 compatibility_date = "2026-01-01"
 workers_dev = true
+keep_vars = true
 
 # -----------------------------------------------------------------------------
 # 1. ربط مخزن الوسائط القائم (Cloudflare R2)
